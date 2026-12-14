@@ -1,0 +1,7 @@
+/* Iosevka (SIL Open Font License 1.1, see fonts/iosevka/OFL.txt).
+   Latin subset of @fontsource/iosevka 5.3.1, without programming ligatures. */
+@font-face { font-family: 'Iosevka'; font-style: normal; font-weight: 400; font-display: swap; src: url('iosevka/iosevka-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Iosevka'; font-style: italic; font-weight: 400; font-display: swap; src: url('iosevka/iosevka-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Iosevka'; font-style: normal; font-weight: 500; font-display: swap; src: url('iosevka/iosevka-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Iosevka'; font-style: normal; font-weight: 600; font-display: swap; src: url('iosevka/iosevka-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Iosevka'; font-style: normal; font-weight: 700; font-display: swap; src: url('iosevka/iosevka-700-normal.woff2') format('woff2'); }

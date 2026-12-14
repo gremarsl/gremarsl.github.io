@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Wie der Baby-Leitfaden entstanden ist: Grundlagen, Institutionen und Änderungen.">
+    <meta name="author" content="Marcel Utermann">
+    <title>Baby-Leitfaden – Marcel Utermann</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .changes { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0; }
+        .changes th, .changes td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        .changes th { background: #f8fafc; font-weight: 600; }
+        .changes td:first-child { white-space: nowrap; }
+        @media (max-width: 640px) {
+            .changes thead { display: none; }
+            .changes tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--border-color); }
+            .changes td { display: block; border: 0; padding: 0.15rem 0; }
+            .changes td:first-child { font-weight: 600; }
+            .changes td:nth-child(2)::before { content: "Wunsch: "; font-weight: 600; }
+            .changes td:nth-child(3)::before { content: "Umsetzung: "; font-weight: 600; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navmenu">
+            <div class="nav-brand">
+                <a href="../index.html">Marcel Utermann</a>
+            </div>
+            <div class="navlink">
+                <a href="../index.html">About</a>
+                <a href="../writings.html" class="current">Writings</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Baby-Leitfaden</h1>
+
+        <p>
+            Mit Hilfe von Claude Opus 5.5 habe ich einen Leitfaden für Eltern erstellt: Vorsorge, Impfungen,
+            Gesundheit, Anträge und Fristen bis zum 3. Geburtstag. Alle Daten werden aus dem Geburtsdatum des
+            Kindes berechnet.
+        </p>
+
+        <p>Grundlage sind das Gelbe Heft und der Stand der Empfehlungen in Deutschland vom 14.12.2026 von:</p>
+        <ul>
+            <li>Gemeinsamer Bundesausschuss (G-BA): Kinderuntersuchungsheft (Gelbes Heft), Fassung Juni 2026</li>
+            <li>Ständige Impfkommission (STIKO) am Robert Koch-Institut: Impfkalender 2026</li>
+            <li>AWMF-Leitlinien der Fachgesellschaften, u. a. Deutsche Gesellschaft für Kinder- und Jugendmedizin (DGKJ) und Deutsche Gesellschaft für Kinderendokrinologie und -diabetologie (DGKED)</li>
+            <li>Netzwerk Gesund ins Leben und Deutsche Gesellschaft für Ernährung (DGE)</li>
+            <li>Bundesinstitut für Risikobewertung (BfR) und Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM)</li>
+            <li>Für Anträge und Fristen: Familienportal des Bundes, Deutsche Rentenversicherung, Verbraucherzentrale, Stiftung Warentest</li>
+            <li>Zum Vergleich: WHO, American Academy of Pediatrics (AAP), CDC</li>
+        </ul>
+
+        <p>
+            Jede Aussage trägt eine nummerierte Quelle. Ein zweiter Claude-Agent hat die medizinischen Aussagen
+            gegen die Primärquellen geprüft. Eigene Einordnungen sind mit ⓔ markiert. Der Leitfaden ersetzt nicht
+            Kinderärztin, Kinderarzt oder Hebamme und ist keine Rechts- oder Steuerberatung.
+        </p>
+
+        <p><a href="leitfaden.html" class="contact-button">Zum Leitfaden</a></p>
+
+        <h2>Änderungen</h2>
+        <table class="changes">
+            <thead><tr><th>Datum</th><th>Wunsch</th><th>Umsetzung</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>13.12.2026</td>
+                    <td>Aktuelle Empfehlungen aus EU und USA: Stimmt „Jod fürs Gehirn“ noch? Fehler vermeiden, Ernährung und Bewegung der Mutter, Tage bis erstes Jahr, offene Forschungsfragen. Erst recherchieren, dann als Webseite mit auswählbaren Phasen, selbst prüfen.</td>
+                    <td>Recherche gespeichert, Webseite mit Phasen und Terminen gebaut. Ein medizinischer Review-Agent fand 6 Fehler, alle korrigiert: u. a. Fieber unter 3 Monaten sofort statt am selben Tag abklären, keine Stillpause bei der Rotavirus-Impfung, Masern-Mumps-Röteln und Windpocken als getrennte Spritzen, DGE-Jodwerte 2025.</td>
+                </tr>
+                <tr>
+                    <td>14.12.2026</td>
+                    <td>Das aktuelle Gelbe Heft des G-BA mit Informationen und Abbildungen einbauen. Monats-Checkliste bis 24 Monate: kaufen, spielen, Bücher.</td>
+                    <td>Screenings, Stuhlfarbkarte, Inhalte jeder U und Zahnarzt-Termine ergänzt. Monatsliste von Monat 0 bis 24.</td>
+                </tr>
+                <tr>
+                    <td>14.12.2026</td>
+                    <td>Quelle zur Sicherheitswarnung bei Vitamin-D-Tabletten.</td>
+                    <td>Quellen nachgereicht (BfArM über AkdÄ, BfR). Dabei Formulierungen korrigiert: Wasser als einzige Flüssigkeit; „nie zwei Vitamin-D-Produkte“ als eigene Regel markiert.</td>
+                </tr>
+                <tr>
+                    <td>14.12.2026</td>
+                    <td>Bei jeder Aussage direkt die Quelle angeben. Organisatorische Punkte bis zum 3. Lebensjahr ergänzen.</td>
+                    <td>Nummerierte Quellen an jeder Aussage, ⓔ für eigene Einordnungen. Aussagen ohne belastbare Quelle entfernt oder korrigiert, z. B. Dauer des Babyblues, Nabel, Telefonseelsorge. Abschnitt „Anträge und Fristen“.</td>
+                </tr>
+                <tr>
+                    <td>14.12.2026</td>
+                    <td>Ab wann Vitamin D? Was sagt die deutsche Leitlinie?</td>
+                    <td>Start präzisiert: Ende der 1. Lebenswoche, belegt mit S1-Leitlinie (über AkdÄ), DGKJ-Ernährungskommission und Fachinformation.</td>
+                </tr>
+                <tr>
+                    <td>14.12.2026</td>
+                    <td>Unter Writings veröffentlichen. Geburtsdatum standardmäßig heute, alle Daten daraus berechnen. Auf das Nötigste kürzen, Stil der Website, Schrift Iosevka.</td>
+                    <td>Öffentliche Fassung ohne persönliche Daten, Text gekürzt. Alle Termine und Fristen aus dem Geburtsdatum, der RSV-Termin abhängig vom Geburtsmonat. Stil der Website, Iosevka für die ganze Website.</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            © 2026 Marcel Utermann. Questions or feedback?
+            <a href="https://github.com/gremarsl/gremarsl.github.io/issues" target="_blank" rel="noopener">Open a GitHub Issue</a>.
+        </p>
+        <p id="last-updated" style="text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
+        <script>
+            const lastUpdate = new Date(document.lastModified);
+            document.getElementById('last-updated').textContent =
+                "Last updated: " + lastUpdate.toLocaleDateString();
+        </script>
+    </footer>
+</body>
+</html>

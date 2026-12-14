@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Baby-Leitfaden für Eltern in Deutschland: Vorsorge und Impfungen mit Datum ab Geburt, Vitamine, sicherer Schlaf, Warnzeichen, Anträge und Fristen. Jede Aussage mit Quelle.">
+    <meta name="author" content="Marcel Utermann">
+    <title>Baby-Leitfaden – Marcel Utermann</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .lf-sub { color: var(--text-muted); margin-top: -0.25rem; }
+        .sos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; padding: 0.75rem 1rem; border: 1px solid #fecaca; background: #fef2f2; border-radius: 8px; font-size: 0.95rem; margin: 1.5rem 0; }
+        .sos b { color: #b91c1c; }
+        .ctrl { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0.5rem; }
+        .ctrl label { margin: 0; }
+        .ctrl input[type="date"] { font: inherit; padding: 0.5em 0.7em; border: 1px solid var(--border-dark); border-radius: 6px; color: var(--text-color); }
+        .age { font-size: 1.25rem; font-weight: 700; color: var(--primary-color); }
+        .next { margin: 1rem 0 0; }
+        .next li { margin-bottom: 0.25rem; }
+        .toc { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; font-size: 0.95rem; margin: 2rem 0 0; padding: 0.75rem 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .seg { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0 1rem; }
+        .seg button { font: inherit; font-size: 0.9rem; padding: 0.3em 0.8em; border: 1px solid var(--border-dark); border-radius: 999px; background: #fff; color: var(--text-color); cursor: pointer; }
+        .seg button[aria-pressed="true"] { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+        .seg button.now { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b91c1c; }
+        sup.ref { font-size: 0.7em; line-height: 0; margin-left: 0.1em; white-space: nowrap; }
+        sup.ref a { padding: 0 0.1em; }
+        .own { font-size: 0.75em; color: var(--text-muted); margin-left: 0.15em; cursor: help; }
+        .box { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--primary-color); border-radius: 8px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+        .box.warn { border-left-color: #b91c1c; }
+        .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+        .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 2rem; }
+        .tl { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0; }
+        .tl th, .tl td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+        .tl th { background: #f8fafc; font-weight: 600; }
+        .tl small { color: var(--text-muted); }
+        .tl tr.now td { background: #f0fdfa; }
+        .tl tr.over td.dt { color: #b91c1c; font-weight: 600; }
+        .tl tr.done td.w { color: var(--text-muted); text-decoration: line-through; }
+        .tl td { hyphens: auto; overflow-wrap: break-word; }
+        @media (min-width: 641px) { .tl td.dt { white-space: nowrap; } }
+        .tl input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: var(--primary-color); }
+        ul.ck { list-style: none; padding-left: 0; }
+        ul.ck li { display: flex; gap: 0.6rem; align-items: flex-start; }
+        ul.ck input { margin-top: 0.35rem; accent-color: var(--primary-color); flex: none; }
+        ul.ck label { font-weight: 400; font-size: 1rem; margin: 0; color: inherit; display: inline; }
+        ul.ck li.done label { color: var(--text-muted); text-decoration: line-through; }
+        .dl { font-size: 0.9rem; color: var(--text-muted); }
+        .dl.urg { color: #b91c1c; font-weight: 600; }
+        .stool { display: flex; gap: 4px; margin: 0.5rem 0; }
+        .stool div { flex: 1; height: 44px; border-radius: 6px; display: grid; place-items: center; font-weight: 600; border: 1px solid var(--border-dark); }
+        .stool div.bad { outline: 3px solid #b91c1c; outline-offset: 1px; }
+        details { border-bottom: 1px solid var(--border-color); padding: 0.6rem 0; }
+        summary { cursor: pointer; font-weight: 600; }
+        details p { margin: 0.5rem 0 0; }
+        .phase-meta p { margin-bottom: 0.6rem; }
+        ol.q { font-size: 0.9rem; padding-left: 2.5rem; }
+        ol.q li { margin-bottom: 0.2rem; word-break: break-word; }
+        @media (max-width: 640px) {
+            .tl { table-layout: fixed; font-size: 0.9rem; }
+            .tl th, .tl td { padding: 0.4rem 0.35rem; overflow-wrap: anywhere; }
+            .tl.stack { table-layout: auto; }
+            .tl.stack thead { display: none; }
+            .tl.stack tr { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border-color); }
+            .tl.stack td { border: 0; padding: 0.05rem 0; }
+            .tl.stack td.c { grid-row: span 3; padding-top: 0.2rem; }
+            .tl.stack tr.now { background: #f0fdfa; }
+            .tl.stack tr.now td { background: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navmenu">
+            <div class="nav-brand">
+                <a href="../index.html">Marcel Utermann</a>
+            </div>
+            <div class="navlink">
+                <a href="../index.html">About</a>
+                <a href="../writings.html" class="current">Writings</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Baby-Leitfaden</h1>
+        <p class="lf-sub">Vorsorge, Impfungen, Gesundheit und Fristen in Deutschland. Stand 14.12.2026. <a href="index.html">Über diesen Leitfaden</a></p>
+        <p>Ersetzt nicht Kinderärztin, Kinderarzt oder Hebamme. Keine Rechts- oder Steuerberatung. Kleine Zahlen öffnen die Quelle, <span class="own">ⓔ</span> markiert eine eigene Einordnung.</p>
+
+        <div class="sos"><span>Notruf <b>112</b></span><span>Ärztlicher Bereitschaftsdienst <b>116 117</b></span><span>Giftnotruf: <a href="https://www.bfr.bund.de/deutsches-produktregister-depro/giftinformationszentren-in-deutschland/" target="_blank" rel="noopener">Zentrum deines Bundeslands</a></span></div>
+
+        <div class="ctrl">
+            <label for="geb">Geburtsdatum<br><input type="date" id="geb"></label>
+            <div><span class="age" id="age"></span></div>
+        </div>
+        <div class="box" id="nextBox"><b>Als Nächstes (3 Wochen)</b><ul class="next" id="next"></ul></div>
+
+        <nav class="toc" aria-label="Inhalt">
+            <a href="#phasen">Phasen</a><a href="#termine">Termine</a><a href="#vitamine">Vitamine</a><a href="#schlaf">Schlaf</a><a href="#essen">Ernährung</a><a href="#fehler">Fehler</a><a href="#warn">Warnzeichen</a><a href="#mutter">Mutter</a><a href="#entwicklung">Entwicklung</a><a href="#heft">Gelbes Heft</a><a href="#monate">Monatsliste</a><a href="#fristen">Anträge</a><a href="#usa">DE vs. USA</a><a href="#forschung">Forschung</a><a href="#quellen">Quellen</a>
+        </nav>
+
+        <section id="phasen">
+            <h2>Phasen</h2>
+            <div class="seg" id="phBtns" role="group" aria-label="Phase wählen"></div>
+            <h3 id="pTitle"></h3>
+            <ul id="pList"></ul>
+            <div class="phase-meta" id="pMeta"></div>
+        </section>
+
+        <section id="termine">
+            <h2>Termine</h2>
+            <p>Aus dem Geburtsdatum berechnet nach STIKO-Impfkalender und G-BA Kinder-Richtlinie. Die Praxis legt die genauen Termine fest.[[stiko,gba-heft]]</p>
+            <table class="tl stack"><thead><tr><th></th><th>Was</th><th>Alter</th><th>Datum</th></tr></thead><tbody id="tBody"></tbody></table>
+            <p class="dl">Grün: jetzt dran. Rot: vorbei und nicht abgehakt. Häkchen bleiben in diesem Browser gespeichert.</p>
+            <ul>
+                <li>Meningokokken C mit 12 Monaten entfällt seit 2026.[[stiko,gba-menc]]</li>
+                <li>Masern-Mumps-Röteln und Windpocken bei der 1. Dosis als zwei getrennte Spritzen.[[stiko]]</li>
+                <li>Paracetamol-Prophylaxe bei Meningokokken B vor dem 2-Monats-Termin besprechen.[[stiko]]</li>
+                <li>RSV-Impfung der Mutter mindestens 2 Wochen vor der Geburt: Nirsevimab meist nicht nötig.[[bmg-rsv,stiko-nirs]]</li>
+            </ul>
+        </section>
+
+        <section id="vitamine">
+            <h2>Vitamine und Jod</h2>
+            <table class="tl"><thead><tr><th>Was</th><th>Dosis</th><th>Wann</th></tr></thead><tbody>
+                <tr><td>Vitamin K</td><td>3 × 2 mg Tropfen</td><td>bei U1, U2, U3[[kin-naehr]]</td></tr>
+                <tr><td>Vitamin D</td><td>400–500 I.E. täglich</td><td>ab Ende der 1. Lebenswoche bis zum 2. erlebten Frühsommer (12–18 Monate)[[akdae-vitd25,dgkj-saeugl,kin-naehr]]</td></tr>
+                <tr><td>Fluorid</td><td>0,25 mg täglich, mit Vitamin D als Tablette</td><td>bis zum 1. Zahn, dann Tablette oder Zahnpasta mit 1000 ppm[[fluor]]</td></tr>
+                <tr><td>Jod</td><td>über die Muttermilch</td><td>Mutter 100 µg täglich; ab Brei ggf. 50 µg fürs Baby nach Rücksprache[[kin-jod]]</td></tr>
+            </tbody></table>
+            <p><b>Jod fürs Gehirn: stimmt.</b> Deutschland hat wieder milden Jodmangel; etwa 44 % der Kinder und Jugendlichen sind gefährdet.[[jod-rki]] DGE 2025: Säuglinge 80 µg, Stillende 230 µg pro Tag.[[dge-jod]]</p>
+            <div class="box warn">
+                <p>Tablette nur in Wasser vollständig zerfallen lassen. Nie unaufgelöst, nie in Milch (BfArM 2026).[[akdae-dsm,bfarm-bull]]</p>
+                <p>Nur Säuglingspräparate mit 400–500 I.E. Hochdosierte Präparate für Erwachsene führten zu Vergiftungen (BfR 2026).[[bfr-vitd]] Kein Algenpräparat, keine Lugolsche Lösung.[[kin-jod,bfr-lugol]]</p>
+            </div>
+        </section>
+
+        <section id="schlaf">
+            <h2>Sicherer Schlaf</h2>
+            <ol>
+                <li>Rückenlage, jeder Schlaf.[[awmf-sids,lgl-schlaf]]</li>
+                <li>Rauchfrei: Wohnung, Auto, Kleidung.[[awmf-sids]]</li>
+                <li>Stillen schützt.[[awmf-sids]]</li>
+                <li>Eigenes Bett im Elternschlafzimmer, feste Matratze.[[awmf-sids]]</li>
+                <li>Schlafsack statt Decke, nichts Weiches im Bett.[[lgl-schlaf]]</li>
+                <li>Etwa 18 °C, keine Mütze drinnen, am Nacken fühlen.[[lgl-schlaf]]</li>
+            </ol>
+            <p>Nie mit dem Baby auf Sofa oder Sessel einschlafen. Keine geneigten oder gewichteten Schlafprodukte.[[aap-schlaf]]</p>
+        </section>
+
+        <section id="essen">
+            <h2>Ernährung</h2>
+            <div class="grid2">
+                <div>
+                    <h3>Milch</h3>
+                    <ul>
+                        <li>Mindestens bis Beginn des 5. Monats ausschließlich stillen, nach Bedarf (8–12 Mal in 24 Stunden).[[ngl]]</li>
+                        <li>Flasche: nur Säuglingsanfangsnahrung (Pre), frisch zubereiten.[[ngl]]</li>
+                        <li>Kein Wasser, kein Tee nötig.[[ngl]]</li>
+                    </ul>
+                    <h3>Brei</h3>
+                    <ul>
+                        <li>Start zwischen Beginn 5. und Beginn 7. Monat.[[ngl]]</li>
+                        <li>Gemüse-Kartoffel-Fleisch, dann Milch-Getreide, dann Getreide-Obst; ab 10–12 Monaten Familienessen.[[vz-beikost]]</li>
+                        <li>Allergene nicht meiden: durcherhitztes Ei regelmäßig geben.[[s3-allergie]]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Nicht im 1. Jahr</h3>
+                    <ul>
+                        <li>Honig (Botulismus)[[bfr-botu]]</li>
+                        <li>Kuhmilch als Getränk[[ngl]]</li>
+                        <li>Salz, Zucker, gesüßte Getränke[[ngl]]</li>
+                        <li>Reisdrinks, regelmäßig Reiswaffeln (Arsen)[[vz-arsen]]</li>
+                        <li>Ganze Nüsse und Trauben (Ersticken)[[ngl]]</li>
+                        <li>Rohes Ei, Rohmilch, roher Fisch und rohes Fleisch[[ngl]]</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="fehler">
+            <h2>Fehler vermeiden</h2>
+            <ul id="fList"></ul>
+        </section>
+
+        <section id="warn">
+            <h2>Warnzeichen</h2>
+            <div class="grid2">
+                <div class="box warn">
+                    <p><b>Sofort 112</b>[[kin-fieber,nice-fieber]]</p>
+                    <ul>
+                        <li>Atemaussetzer, blau oder grau</li>
+                        <li>Schlaff, nicht weckbar</li>
+                        <li>Krampfanfall</li>
+                        <li>Deutliche Atemnot</li>
+                        <li>Fieber und Punkte, die sich mit einem Glas nicht wegdrücken lassen</li>
+                        <li>Grünes Erbrechen</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <p><b>Umgehend Kinderarzt, Klinik oder 116 117</b></p>
+                    <ul>
+                        <li>Unter 3 Monaten Fieber ab 38,0 °C (im Po). Vorher kein Fiebermittel.[[kin-fieber,nice-fieber]]</li>
+                        <li>Trinkt schlecht, sehr schläfrig, „anders als sonst“[[nice-fieber]]</li>
+                        <li>Ab Tag 5 weniger als 5–6 nasse Windeln[[abm]]</li>
+                        <li>Gelbsucht am 1. Tag, zunehmend oder länger als 2 Wochen[[awmf-bili]]</li>
+                        <li>Heller Stuhl: innerhalb von 24 Stunden[[gba-heft]]</li>
+                        <li>Nach Rotavirus-Impfung: starke Bauchschmerzen, Blut im Stuhl[[rotarix]]</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="mutter">
+            <h2>Mutter</h2>
+            <div class="grid2">
+                <div>
+                    <h3>Ernährung</h3>
+                    <ul>
+                        <li>Etwa +500 kcal pro Tag bei vollem Stillen.[[ngl-still]]</li>
+                        <li>Jod 100 µg täglich.[[kin-jod]]</li>
+                        <li>Fisch 1–2 Mal pro Woche, sonst 200 mg DHA täglich.[[vz-still]]</li>
+                        <li>Koffein bis 200 mg am Tag.[[efsa-koff]]</li>
+                        <li>Alkohol besser nicht; sonst 2 Stunden Abstand pro Getränk.[[cdc-alk]]</li>
+                        <li>Keine Diät gegen Allergien.[[s3-allergie]]</li>
+                    </ul>
+                    <h3>Bewegung</h3>
+                    <ul>
+                        <li>Wochenbett: schonen, Beckenboden wahrnehmen.[[gv-sport]]</li>
+                        <li>Rückbildungskurs ab 6–8 Wochen, Kasse zahlt 10 Stunden bis Ende 9. Monat.[[tk-rueck]]</li>
+                        <li>Ziel: 120 Minuten pro Woche, täglich Beckenboden.[[csep]]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Psyche</h3>
+                    <ul>
+                        <li>Babyblues ist häufig und vergeht meist innerhalb von 2 Wochen.[[gb-wbd]]</li>
+                        <li>Länger traurig, leer, schlaflos: Hebamme oder Ärztin ansprechen. Bis zu 15 % der Mütter erkranken.[[gb-wbd]]</li>
+                        <li>Gedanken, sich oder dem Kind etwas anzutun: sofort 112.[[gb-wbd]]</li>
+                        <li>Telefonseelsorge: 0800 111 0 111 oder 0800 111 0 222.[[telseel]]</li>
+                    </ul>
+                    <div class="box warn">
+                        <p><b>Wochenbett, sofort 112:</b> Brustschmerz, Atemnot, sehr starke Blutung. <b>Umgehend Ärztin:</b> Fieber, rote schmerzhafte Brust, geschwollenes Bein, starke Kopfschmerzen oder Sehstörungen.[[msd-wochenbett]]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="entwicklung">
+            <h2>Entwicklung</h2>
+            <table class="tl"><thead><tr><th>Meilenstein</th><th>Typisch (Monate)</th><th>Spätestens</th></tr></thead><tbody id="msBody"></tbody></table>
+            <p>Spätestens = Grenzstein: sonst ärztlich anschauen lassen.[[jenni,msd-ms]]</p>
+            <ul>
+                <li>Auf Signale antworten, Laute zurückgeben (Serve and Return).[[harvard-sr]]</li>
+                <li>Sprechen, singen, vorlesen von Geburt an.[[harvard-sr]]</li>
+                <li>Bauchlage im Wachzustand, insgesamt mindestens 30 Minuten am Tag.[[who-u5]]</li>
+                <li>Keine Bildschirme unter 3 Jahren.[[dgkj-bild]]</li>
+            </ul>
+        </section>
+
+        <section id="heft">
+            <h2>Gelbes Heft</h2>
+            <p>Kinderuntersuchungsheft des G-BA, Stand Juni 2026. Zu jeder Vorsorge mitbringen.[[gba-heft]]</p>
+            <h3>Screenings nach der Geburt</h3>
+            <ul>
+                <li>Pulsoxymetrie (Herzfehler)[[gba-heft]]</li>
+                <li>Blut-Screening in der 36.–72. Lebensstunde, seit Mai 2026 mit 20 Zielkrankheiten[[gba-heft,gba-b12]]</li>
+                <li>Mukoviszidose-Screening[[gba-heft]]</li>
+                <li>Hörscreening[[gba-heft,gba-hoer]]</li>
+            </ul>
+            <p>Fehlt ein Eintrag: bei der U2 nachholen, den Hörtest spätestens bei der U4.[[gba-heft]]</p>
+            <h3>Stuhlfarbkarte</h3>
+            <div class="stool" id="stool"></div>
+            <p>1–4 normal. 5–7 blass: innerhalb von 24 Stunden zum Arzt. Mit der gedruckten Karte bei Tageslicht vergleichen.[[gba-heft]]</p>
+            <h3>Was bei welcher U passiert</h3>
+            <table class="tl"><thead><tr><th>U</th><th>Datum</th><th>Inhalt</th></tr></thead><tbody id="uBody"></tbody></table>
+            <p>Die herausnehmbare Teilnahmekarte reicht als Nachweis für die Kita.[[gba-heft]] <a href="https://www.g-ba.de/downloads/17-98-4160/2026-06-18_G-BA_Kinderuntersuchungsheft_WEB_WZ_PW.pdf" target="_blank" rel="noopener">Gelbes Heft (PDF)</a>[[gba-hefte]]</p>
+        </section>
+
+        <section id="monate">
+            <h2>Monatsliste</h2>
+            <p>Gebraucht ist gut für Kleidung, Spielzeug, Bücher und Hochstuhl; neu kaufen: Matratze, Schnuller, Autositz.<span class="own" title="Eigene Einordnung">ⓔ</span> Was in einen Kleinteile-Prüfzylinder (3,17 cm) passt, ist unter 3 Jahren zu klein.[[test-klein]]</p>
+            <div class="seg" id="mBtns" role="group" aria-label="Monat wählen"></div>
+            <div id="mBody"></div>
+        </section>
+
+        <section id="fristen">
+            <h2>Anträge und Fristen</h2>
+            <p>Bis zum 3. Geburtstag, Daten aus dem Geburtsdatum berechnet.</p>
+            <div id="oBody"></div>
+        </section>
+
+        <section id="usa">
+            <h2>Deutschland und USA</h2>
+            <p>In Deutschland gelten die deutschen Empfehlungen. Ein US-Gericht hat im März 2026 Kürzungen am CDC-Impfkalender vorläufig gestoppt.[[ccf-court]]</p>
+            <table class="tl"><thead><tr><th>Thema</th><th>Deutschland</th><th>USA</th></tr></thead><tbody id="usBody"></tbody></table>
+        </section>
+
+        <section id="forschung">
+            <h2>Offene Forschungsfragen</h2>
+            <div id="rList"></div>
+        </section>
+
+        <section id="quellen">
+            <h2>Quellen</h2>
+            <ol class="q" id="qList"></ol>
+        </section>
+    </main>
+
+    <footer>
+        <p style="text-align: center; font-size: 0.9rem; color: var(--text-muted); margin: 0;">
+            © 2026 Marcel Utermann. Questions or feedback?
+            <a href="https://github.com/gremarsl/gremarsl.github.io/issues" target="_blank" rel="noopener">Open a GitHub Issue</a>.
+        </p>
+        <p id="last-updated" style="text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;"></p>
+    </footer>
+
+<script>
+{
+const lastUpdate = new Date(document.lastModified);
+document.getElementById('last-updated').textContent = 'Last updated: ' + lastUpdate.toLocaleDateString();
+
+const store = { get(k) { try { return localStorage.getItem('bl-' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('bl-' + k, v); } catch (e) {} } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const Q = [
+["stiko", "STIKO-Empfehlungen 2026 (Epid. Bull. 4/2026)", "https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/2026/04_26.html"],
+["bmg-rsv", "BMG: RSV-Prophylaxe für Neugeborene", "https://www.bundesgesundheitsministerium.de/themen/praevention/impfungen/schutz-vor-rsv-infektionen/rsv-prophylaxe-neugeborene-und-saeuglinge"],
+["stiko-nirs", "STIKO: Nirsevimab-Beschluss 2024", "https://edoc.rki.de/handle/176904/11749"],
+["gba-menc", "G-BA: Meningokokken-Änderungen", "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1302/"],
+["gba-b12", "G-BA: Neugeborenen-Screening B12", "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1257/"],
+["gba-hoer", "G-BA: Hörscreening 2026", "https://www.g-ba.de/presse/pressemitteilungen-meldungen/1339/"],
+["gba-heft", "G-BA: Kinderuntersuchungsheft, Stand Juni 2026", "https://www.g-ba.de/downloads/17-98-4160/2026-06-18_G-BA_Kinderuntersuchungsheft_WEB_WZ_PW.pdf"],
+["gba-hefte", "G-BA: Untersuchungshefte (Übersicht, englische Fassung)", "https://www.g-ba.de/service/versicherteninformationen/untersuchungshefte/"],
+["kin-naehr", "Kinderärzte im Netz: Nährstoff-Zugaben 1. Lebensjahr", "https://www.kinderaerzte-im-netz.de/media/68669c95b49d388c4b508cfc/source/nahrstoff-zugaben-im-1-lebensjahr-pdf..pdf"],
+["akdae-vitd25", "AkdÄ AVP 04/2025: Vitamin D bei Säuglingen schnell überdosiert (nach S1-Leitlinie: Beginn in der 1. Lebenswoche)", "https://www.akdae.de/fileadmin/user_upload/akdae/Arzneimitteltherapie/AVP/Artikel/2025-01/016.pdf"],
+["dgkj-saeugl", "DGKJ-Ernährungskommission: Ernährung gesunder Säuglinge, Monatsschr Kinderheilkd 2014 (Vitamin D ab der 2. Woche)", "https://link.springer.com/doi/10.1007/s00112-014-3129-2"],
+["fi-dfluor", "Fachinformation D-Fluoretten 500 I.E. (ab Ende der 1. Lebenswoche)", "https://www.zentiva.de/-/media/files/zentivade/produkte/d-fluoretten/_de_fi_d-fluoretten_500_ie.pdf"],
+["au-vitd", "Apotheken Umschau: Vitamin D für Babys (Kasse zahlt bei Verordnung)", "https://www.apotheken-umschau.de/print/el/el26-02/vitamin-d-1461689.html"],
+["kin-jod", "Kinderärzte im Netz: Jodsubstitution 2025", "https://www.kinderaerzte-im-netz.de/media/68c332f4b49d3836f0607b75/source/iodsubstitution-pdf..pdf"],
+["akdae-dsm", "AkdÄ Drug Safety Mail 2026-10: BfArM-Risikoinformation Vitamin D/Fluorid", "https://www.akdae.de/arzneimittelsicherheit/drug-safety-mail/newsdetail/drug-safety-mail-2026-10"],
+["bfarm-bull", "BfArM/PEI-Bulletin zur Arzneimittelsicherheit (Nachdruck AkdÄ): Aspirationsrisiko", "https://www.akdae.de/fileadmin/user_upload/akdae/Arzneimitteltherapie/AVP/Artikel/2026-03/147.pdf"],
+["bfr-vitd", "BfR-Mitteilung 045/2026: Vitamin-D-Vergiftung bei Säuglingen", "https://www.bfr.bund.de/mitteilung/vitamin-d-vergiftung-bei-saeuglingen/"],
+["dge-jod", "DGE: Referenzwerte Jod 2025", "https://www.dge.de/wissenschaft/referenzwerte/jod/"],
+["jod-rki", "Jodversorgung, RKI-Daten (Bericht 2026)", "https://www.apotheke-adhoc.de/nachrichten/detail/pharmazie/jodmangel-gefahr-fuer-iq-und-kindesentwicklung/print.html"],
+["bfr-lugol", "BfR-Mitteilung 027/2026: Lugolsche Lösung ist keine Lösung", "https://www.bfr.bund.de/mitteilung/lugolsche-loesung-ist-keine-loesung-zur-verbesserung-der-jodversorgung"],
+["vz-still", "Verbraucherzentrale: Nahrungsergänzung in der Stillzeit", "https://www.verbraucherzentrale.de/wissen/lebensmittel/nahrungsergaenzungsmittel/jod-vitamine-omega3fettsaeuren-nahrungsergaenzung-in-der-stillzeit-21533"],
+["ngl", "Netzwerk Gesund ins Leben: Handlungsempfehlungen 2024", "https://doi.org/10.1007/s00112-024-02014-7"],
+["ngl-still", "Netzwerk Gesund ins Leben: Botschaften zur Stillzeit (+500 kcal)", "https://www.gesund-ins-leben.de/fileadmin/resources/files/PDFs/0180_2250_web_botschaften.pdf"],
+["fluor", "Fluorid-Konsens 2021 (Pharmazeutische Zeitung)", "https://www.pharmazeutische-zeitung.de/erstmals-einheitliche-empfehlung-zu-fluorid-bei-kindern-125403/"],
+["awmf-sids", "AWMF S1-Leitlinie Prävention des plötzlichen Säuglingstods", "https://register.awmf.org/assets/guideline_bkp/063-002l_S1_Praevention-des-Ploetzlichen-Sauuglingstods_2022-12.pdf"],
+["lgl-schlaf", "LGL Bayern: Sicherer Babyschlaf", "https://www.lgl.bayern.de/gesundheit/praevention/kindergesundheit/sicherer_babyschlaf/"],
+["aap-schlaf", "AAP: Safe Sleep", "https://www.healthychildren.org/English/ages-stages/baby/sleep/pages/a-parents-guide-to-safe-sleep.aspx"],
+["who-u5", "WHO-Leitlinie Bewegung, Sitzen und Schlaf unter 5 Jahren (2019)", "https://www.ncbi.nlm.nih.gov/books/NBK541173/"],
+["kin-fieber", "Kinderärzte im Netz: Fieber-Leitlinie für Eltern", "https://www.kinderaerzte-im-netz.de/media/68b19e8bb49d38294c4c9b6c/source/fieber-leitlinie-fur-eltern..pdf"],
+["nice-fieber", "NICE NG143: Fieber bei Kindern unter 5", "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations"],
+["nzfh-schuettel", "NZFH: Faktenblatt Schütteltrauma", "https://www.fruehehilfen.de/fileadmin/user_upload/fruehehilfen.de/pdf/faktenblaetter/Faktenblatt-NZFH-Babyschreien-und-Schuetteltrauma-Aufklaerungsbedarf.pdf"],
+["herpes", "Pharmazeutische Zeitung (BVKJ): Wie gefährlich ist Herpes für Babys?", "https://www.pharmazeutische-zeitung.de/wie-gefaehrlich-ist-herpes-fuer-babys-163132/"],
+["abm", "ABM-Protokoll Zufütterung (Deutsch)", "https://abm.memberclicks.net/assets/DOCUMENTS/PROTOCOLS/3-supplementation-protocol-german.pdf"],
+["awmf-bili", "AWMF S2k Hyperbilirubinämie Neugeborene", "https://register.awmf.org/assets/guidelines/024-007l_S2k_Hyperbilirubinaemie_Neugeborenen_Diagnostik_Therapie_2015-08-verlaengert.pdf"],
+["aok-nabel", "AOK: Nabelpflege beim Baby", "https://www.aok.de/pk/magazin/familie/baby-kleinkind/nabelpflege-beim-baby-darauf-sollten-sie-achten/"],
+["rotarix", "Rotarix-Fachinformation", "https://www.medicines.org.uk/emc/product/2739/smpc"],
+["s3-allergie", "S3-Leitlinie Allergieprävention 2022", "https://register.awmf.org/assets/guidelines/061-016l_S3_Allergiepraevention_2022-11.pdf"],
+["leap", "NIH: LEAP-Trio", "https://www.nih.gov/news-events/news-releases/introducing-peanut-infancy-prevents-peanut-allergy-into-adolescence"],
+["vz-beikost", "Verbraucherzentrale: Beikost", "https://www.verbraucherzentrale.de/wissen/lebensmittel/gesund-ernaehren/beikost-fuer-ihr-baby-bereit-fuer-den-brei-62024"],
+["bfr-botu", "BfR: Schutz vor Botulismus (inkl. Säuglingsbotulismus durch Honig)", "https://www.bfr.bund.de/cm/350/hinweise_fuer_verbraucher_zum_botulismus_durch_lebensmittel.pdf"],
+["vz-arsen", "Verbraucherzentrale: Arsen in Reis bei Säuglingen und Kleinkindern", "https://www.verbraucherzentrale.de/wissen/lebensmittel/lebensmittelproduktion/arsen-in-reis-vorsicht-bei-saeuglingen-und-kleinkindern-12119"],
+["gb-wbd", "gesund.bund.de: Wochenbettdepression und Babyblues", "https://gesund.bund.de/wochenbettdepression"],
+["telseel", "Schulministerium NRW: Rufnummern für Hilfe (Telefonseelsorge)", "https://www.schulministerium.nrw/rufnummern-fuer-spezielle-hilfen"],
+["ema-zur", "EMA: Zurzuvae (Zuranolon)", "https://www.ema.europa.eu/en/medicines/human/EPAR/zurzuvae"],
+["efsa-koff", "EFSA: Koffein", "https://www.efsa.europa.eu/en/topics/topic/caffeine"],
+["cdc-alk", "CDC: Alkohol in der Stillzeit", "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/vaccine-medication-drugs/alcohol.html"],
+["msd-wochenbett", "MSD Manual: Wann im Wochenbett zum Arzt", "https://www.msdmanuals.com/de/heim/multimedia/table/nach-schwangerschaft-und-geburt-wochenbett-wann-sie-den-arzt-anrufen-sollten"],
+["gb-nachgeburt", "gesund.bund.de: Unterstützung nach der Geburt (Hebamme)", "https://gesund.bund.de/unterstuetzung-fuer-familien-nach-der-geburt"],
+["tk-rueck", "TK: Rückbildungsgymnastik (10 Stunden, bis Ende 9. Monat)", "https://www.tk.de/techniker/versicherung/tk-leistungen/schwangerschaft-und-familie/leistungen-schwangerschaft-geburt/leistungen-rund-um-die-geburt/kostenuebernahme-rueckbildungsgymnastik-2007800"],
+["csep", "Kanadische Leitlinie Bewegung nach der Geburt 2025 (Bericht)", "https://www.eurekalert.org/news-releases/1077759"],
+["gv-sport", "Gesundheitsportal Österreich: Sport nach der Geburt", "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/sport-nach-der-geburt.html"],
+["jenni", "Monatsschrift Kinderheilkunde 2022: Meilen- und Grenzsteine der Entwicklung", "https://link.springer.com/content/pdf/10.1007/s00112-022-01547-z.pdf"],
+["msd-ms", "MSD Manual: Entwicklungsmeilensteine", "https://www.msdmanuals.com/de/profi/multimedia/table/entwicklungsmeilensteine"],
+["harvard-sr", "Harvard Center on the Developing Child: Serve and Return", "https://developingchild.harvard.edu/key-concept/serve-and-return/"],
+["dgkj-bild", "DGKJ S2k-Leitlinie Bildschirmmedien", "https://register.awmf.org/assets/guidelines/027-075l_S2k_Praevention-dysregulierten-Bildschirmmediengebrauchs-Kinder-Jugendliche_2023-09-verlaengert.pdf"],
+["aap-screen", "AAP: Where We Stand – Screen Time", "https://healthychildren.org/English/family-life/Media/Pages/Where-We-Stand-TV-Viewing-Time.aspx"],
+["lgl-sonne", "LGL Bayern: Sonnenschutz (Säuglinge keine direkte Sonne)", "https://www.lgl.bayern.de/gesundheit/praevention/sonne_hitze/sonnenschutz_ueberblick.htm"],
+["ks-wickel", "kindersicherheit.de: Sturz vom Wickeltisch", "https://www.kindersicherheit.de/fileadmin/user_upload/Sicherheitstipps/2010Wickeltisch.pdf"],
+["dgspj", "DGSPJ-Leitlinie Unfallprävention im Kindesalter", "https://www.dgspj.de/wp-content/uploads/service-archiv-leitlinie-unfallpraevention.pdf"],
+["aok-unfall", "AOK-Merkblatt Kinderunfälle U4/U5 (Ertrinken, Stürze)", "https://www.aok.de/gp/fileadmin/user_upload/Arzt_Praxis/Aerzte_Psychotherapeuten/Vertraege_Vereinbarungen/Merkblaetter_Kinderunfaelle/merkblatt_kinderunfaelle_u4_u5.pdf"],
+["bfr-oele", "BfR: Ätherische Öle bei Säuglingen und Kleinkindern", "https://www.bfr.bund.de/fragen-und-antworten/thema/aetherische-oele-duftende-wirkungen-mit-einschraenkungen/"],
+["oeko-bernstein", "Öko-Test: Zahnungshilfen und Bernsteinketten", "https://www.oekotest.de/kinder-familie/Zahnungshilfen_600100_1.html"],
+["bfr-knopf", "BfR: Knopfzellen – schwere Schäden beim Verschlucken", "https://www.bfr.bund.de/presseinformation/knopfzellen-schwere-gesundheitsschaeden-bei-kleinkindern-durch-verschlucken-moeglich/"],
+["au-kiwa", "Apotheken Umschau: Kühlung für den Kinderwagen (Tuch staut Hitze)", "https://www.apotheken-umschau.de/print/bm/bm23-07/kuehlung-fuer-den-kinderwagen-977493.html"],
+["test-kisi", "Stiftung Warentest: Autokindersitze (rückwärts, Airbag, R129)", "https://www.test.de/Autokindersitze-im-Test-1806826-5392633/"],
+["adac-jacke", "ADAC: Winterjacke im Kindersitz", "https://www.adac.de/rund-ums-fahrzeug/autokatalog/crashtest/winterjacke-auto/"],
+["test-klein", "Stiftung Warentest: Kleinteile-Prüfzylinder", "https://www.test.de/Wundersames-aus-dem-Prueflabor-Schluckbeschwerde-6206958-0/"],
+["skg-impf", "Stiftung Kindergesundheit: Impfquoten (Newsletter Feb. 2026)", "https://idw-online.de/en/attachmentdata122126.pdf"],
+["rsv-de", "RSV: Klinikaufnahmen in Deutschland gesunken", "https://www.aponet.de/artikel/rsv-immunisierung-zeigt-wirkung-deutlich-weniger-babys-im-krankenhaus-32106"],
+["nirs-meta", "Nirsevimab-Metaanalyse 2025", "https://www.eurekalert.org/news-releases/1082345"],
+["masern", "BIÖG: Merkblatt Masernschutzgesetz", "https://www.infektionsschutz.de/download/4260-BIOEG_Merkblatt-Masernschutzgesetz-Leiter-Einrichtungen.pdf"],
+["cdc-vitk", "CDC: Vitamin K für Neugeborene (AAP-Empfehlung)", "https://www.cdc.gov/breastfeeding/breastfeeding-special-circumstances/diet-and-micronutrients/vitamin-k.html"],
+["cdc-vitd", "CDC: Vitamin D für gestillte Säuglinge (AAP-Empfehlung)", "https://www.cdc.gov/breastfeeding-special-circumstances/hcp/diet-micronutrients/vitamin-d.html"],
+["cdc-hepb", "CDC: ACIP Hepatitis B (Dez. 2025)", "https://cdc.gov/media/releases/2025/2025-acip-recommends-individual-based-decision-making-for-hepatitis-b-vaccine-for-infants-born-to-women.html"],
+["fda-fluor", "FDA: Fluoridpräparate (Okt. 2025)", "https://www.fda.gov/news-events/public-health-focus/ingestible-fluoride-drug-products"],
+["ccf-court", "US-Gericht stoppt Impfkalender-Änderungen (März 2026)", "https://ccf.georgetown.edu/2026/03/31/court-order-presses-pause-on-new-acip-committee-and-changes-to-childhood-vaccination-schedule/"],
+["hbcd", "HBCD-Studie (UC San Diego)", "https://today.ucsd.edu/story/new-data-release-offers-unprecedented-look-at-early-childhood-brain-development"],
+["guardian", "GUARDIAN-Studie (JAMA)", "https://jamanetwork.com/journals/jama/fullarticle/2825327"],
+["hmo", "HMOs und Immunentwicklung (Review 2026)", "https://pubmed.ncbi.nlm.nih.gov/41920780/"],
+["mikroplastik", "Nature Food 2020: Mikroplastik aus Babyfläschchen", "https://www.nature.com/articles/s43016-020-00171-y"],
+["au-schuhe", "Apotheken Umschau: Kinderschuhe kaufen", "https://www.apotheken-umschau.de/familie/entwicklung/kinderschuhe-kaufen-wie-eltern-passende-groesse-finden-1141613.html"],
+["oeko-schuhe", "Öko-Test: Kinderschuhe und gebrauchte Schuhe", "https://www.oekotest.de/kinder-familie/gesunde-kinderfusse-worauf-sollten-eltern-beim-schuhkauf-achten_13506_1.html"],
+["tue-ersthilfe", "Uniklinik Tübingen: Erste Hilfe bei Säuglingen und Kindern", "https://www.medizin.uni-tuebingen.de/en-de/das-klinikum/veranstaltungskalender/veranstaltung/4278"],
+["fp-fh", "familienportal.de: Frühe Hilfen und Elterntelefon", "https://familienportal.de/familienportal/lebenslagen/krise-und-konflikt/fruehe-hilfen"],
+["o-ez", "familienportal.de: FAQ Elternzeit (Fristen)", "https://familienportal.de/familienportal/familienleistungen/elternzeit/faq"],
+["o-ez2", "BMBFSFJ: Elternzeit (Kündigungsschutz)", "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/elternzeit"],
+["o-gu", "Stadt Karlsruhe (BW): Geburt beim Standesamt, gebührenfreie Urkunden", "https://web1.karlsruhe.de/service/Buergerdienste/leistung.php?id=6017511"],
+["o-gub", "Berlin: FAQ Standesamt, gebührenfreie Geburtsurkunden", "https://www.berlin.de/standesamt/faq/geburtsbeurkundung/artikel.1456024.php"],
+["o-fpc", "familienportal.de: Checkliste nach der Geburt (PDF)", "https://familienportal.de/resource/blob/197878/2b44911310229339d9b25473b96a87e4/pdf-checkliste-nach-der-geburt-data.pdf"],
+["o-kkh", "KKH: Mutterschaftsgeld in zwei Zahlungen", "https://www.kkh.de/leistungen/familie-kind/schwangerschaft-geburt/vaterschaft-beginnt-ab-der-schwangerschaft"],
+["o-bmf-kg", "BMF-Monatsbericht 03/2026: Antragsloses Kindergeld, Steuer-ID, IBAN", "https://www.bundesfinanzministerium.de/Monatsberichte/Ausgabe/2026/03/Inhalte/Kapitel-2-Analysen/2-2-antragsloses-kindergeld.html"],
+["o-kg", "Finanzamt NRW: Kindergeld und Kinderfreibeträge 2026", "https://www.finanzamt.nrw.de/en/node/31"],
+["o-gp", "Finanztip: Günstigerprüfung Kindergeld vs. Kinderfreibetrag", "https://www.finanztip.de/daily/guenstigerpruefung-kindergeld-vs-kinderfreibetrag/"],
+["o-eg", "familienportal.de: Elterngeld", "https://familienportal.de/elterngeld"],
+["o-egs", "steuertipps.de: Elterngeld (3 Monate rückwirkend)", "https://www.steuertipps.de/eltern-familie-ehe/elterngeld/themen"],
+["o-egg", "BMBFSFJ: Einkommensgrenze Elterngeld 175.000 €", "https://www.bmbfsfj.bund.de/bmbfsfj/themen/familie/familienleistungen/neuregelungen-beim-elterngeld-fuer-geburten-ab-1-april-2024-sowie-ab-1-april-2025-228588"],
+["o-pv", "AOK: Elterneigenschaft für die Pflegeversicherung nachweisen", "https://www.aok.de/fk/plus/sozialversicherung/pflegeversicherung/nachweisverfahren-elterneigenschaft/"],
+["o-pv2", "TK: Beide Eltern vom Kinderlosen-Zuschlag befreit", "https://www.tk.de/firmenkunden/service/fachthemen/fachthema-beitraege/pv-reform-2023-elterneigenschaft-und-nachweis-2155116"],
+["o-kez", "Deutsche Rentenversicherung: Kindererziehungszeiten nur auf Antrag", "https://www.deutsche-rentenversicherung.de/DRV/DE/Ueber-uns-und-Presse/Presse/Meldungen/2025/250916-kindererziehungszeiten-wann-antrag"],
+["o-v800", "DRV-Formular V0800", "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/V0800.html"],
+["o-v820", "DRV-Formular V0820 (Zuordnung zum Vater)", "https://www.deutsche-rentenversicherung.de/SharedDocs/Formulare/DE/_pdf/V0820.html"],
+["o-kra", "§ 24 SGB VIII: Rechtsanspruch auf Kita-Platz", "https://www.gesetze-im-internet.de/sgb_8/__24.html"],
+["o-kibiz", "Kinderbildungsgesetz NRW (PDF, Stadt Bielefeld): Bedarf 6 Monate vorher anmelden", "https://www.bielefeld.de/sites/default/files/dokumente/Kinderbildungsgesetz.pdf"],
+["o-3nr33", "TK: Kita-Zuschuss des Arbeitgebers (§ 3 Nr. 33 EStG)", "https://www.tk.de/firmenkunden/service/fachthemen/newsletter-bestellen/wenn-arbeitgeber-kinderbetreuungskosten-bezuschussen-2182702"],
+["o-kkg", "BMG: FAQ Kinderkrankentage und Kinderkrankengeld", "https://www.bundesgesundheitsministerium.de/themen/praevention/kindergesundheit/faq-kinderkrankengeld.html"],
+["o-kkg2", "familienportal.de: Kinderkrankentage 2026", "https://familienportal.de/familienportal/familienleistungen/weitere-leistungen/kinderkrankentage-und-kinderkrankengeld"],
+["o-kkg3", "verwaltung.bund.de: Kinderkrankengeld (90 % Netto)", "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99134014080002"],
+["o-aa", "Auswärtiges Amt: Reisepässe und Personalausweise", "https://www.auswaertiges-amt.de/de/reisepaesse-personalausweise-1908354"],
+["o-pass", "verwaltung.bund.de: Reisepass für Kinder", "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99085001012003/herausgeber/MV-124172708/region/13"],
+["o-phv", "Stiftung Warentest: Die ersten Lebensjahre richtig vorsorgen", "https://www.test.de/Die-ersten-Lebensjahre-Richtig-vorsorgen-1132666-1132668/"],
+["o-phv2", "Stiftung Warentest: Privathaftpflicht-Vergleich", "https://test.de/phv"],
+["o-vz", "Verbraucherzentrale Hamburg: Versicherungen für Familien", "https://www.vzhh.de/familien/versicherungen"],
+["o-ft", "Finanztip: Wichtige Versicherungen für Familien", "https://www.finanztip.de/sinnvolle-versicherungen/fuer-familien/"],
+["o-1782", "§ 1782 BGB: Vormund durch die Eltern benennen", "https://www.gesetze-im-internet.de/bgb/__1782.html"],
+["o-sv", "verwaltung.bund.de: Sorgerechtsverfügung", "https://verwaltung.bund.de/leistungsverzeichnis/DE/leistung/99126015089000/herausgeber/MV-106235475/region/130000000000"],
+["o-nv", "Verbraucherzentrale: Notvertretungsrecht für Ehegatten", "https://www.verbraucherzentrale.de/wissen/gesundheit-pflege/aerztinnen-und-kliniken/das-notvertretungsrecht-fuer-ehegatten-was-ist-das-102664"],
+["o-1358", "§ 1358 BGB: Notvertretung unter Ehegatten", "https://www.gesetze-im-internet.de/bgb/__1358.html"],
+["o-aus", "Stiftung Warentest: Bessere Alternativen zur Ausbildungsversicherung", "https://www.test.de/presse/pressemitteilungen/Sparen-fuer-Kinder-Bessere-Alternativen-zur-Ausbildungsversicherung-5252146-0/"],
+["o-spar", "Stiftung Warentest: Geldanlage für Kinder – ETF und Festgeld", "https://www.test.de/presse/pressemitteilungen/Geldanlage-fuer-Kinder-Finanztest-empfiehlt-ETF-und-Festgeld-6046928-0/"],
+["o-prog", "Finanzamt NRW: Elterngeld und Progressionsvorbehalt", "https://www.finanzamt.nrw.de/en/node/180"],
+["o-prog2", "Finanztip: Progressionsvorbehalt, Pflicht zur Steuererklärung", "https://www.finanztip.de/steuererklaerung/progressionsvorbehalt"],
+["o-kbk", "steuertipps.de: Kinderbetreuungskosten absetzen", "https://www.steuertipps.de/steuern-finanzen/eltern-familie-ehe/kinderbetreuungskosten-absetzen"],
+["o-kbk2", "VLH: Kinderbetreuungskosten (Rechnung und Überweisung)", "https://www.vlh.de/wissen-service/steuer-abc/kinderbetreuungskosten-was-kann-ich-absetzen.html"],
+["o-ri", "Sparkasse: Riester-Kinderzulage", "https://www.sparkasse.de/pk/ratgeber/finanzplanung/rente-planen/kinderzulage-riester-rente.html"],
+["o-ri2", "ihre-vorsorge.de (DRV): Kinderzulage", "https://www.ihre-vorsorge.de/altersvorsorge-lexikon/k/kinderzulage"]
+];
+const QI = {}; Q.forEach((q, i) => { QI[q[0]] = i; });
+const OWN = '<span class="own" title="Eigene Einordnung, keine Behördenquelle">ⓔ</span>';
+const R = keys => { const a = []; let own = false; for (const k of String(keys || '').split(',').map(x => x.trim()).filter(Boolean)) { if (k === 'e') { own = true; continue; } const i = QI[k]; if (i === undefined) { console.warn('Quelle fehlt: ' + k); continue; } a.push(`<a href="${Q[i][2]}" target="_blank" rel="noopener" title="${esc(Q[i][1])}">${i + 1}</a>`); } return (a.length ? `<sup class="ref">${a.join(',')}</sup>` : '') + (own ? OWN : ''); };
+const rx = t => String(t).replace(/\[\[([^\]]+)\]\]/g, (m, k) => R(k));
+const fx = v => typeof v === 'function' ? v() : v;
+
+// static text markers
+document.querySelectorAll('main p, main li, main td, main h3').forEach(el => { if (el.innerHTML.includes('[[')) el.innerHTML = rx(el.innerHTML); });
+document.getElementById('qList').innerHTML = Q.map(q => `<li id="q-${q[0]}"><a href="${q[2]}" target="_blank" rel="noopener">${esc(q[1])}</a></li>`).join('');
+
+// dates
+let B;
+const parse = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const addM = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+const fmt = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const t = n => addD(B, n - 1), wS = n => addD(B, (n - 1) * 7), wE = n => addD(B, n * 7 - 1);
+const mS = n => addM(B, n - 1), mE = n => addD(addM(B, n), -1), am = n => addM(B, n), aw = n => addD(B, n * 7);
+const amf = x => Number.isInteger(x) ? addM(B, x) : addD(B, Math.round(x * 30.44));
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const ageM = () => (today() - B) / 864e5 / 30.44;
+const range = (a, b) => +a === +b ? fmt(a) : fmt(a) + ' – ' + fmt(b);
+// RSV: born October–March = in the season
+const inSeason = () => [9, 10, 11, 0, 1, 2].includes(B.getMonth());
+const rsvS = () => inSeason() ? B : new Date(Math.max(+B, +new Date(B.getFullYear(), 8, 1)));
+const rsvE = () => inSeason() ? t(10) : new Date(B.getFullYear(), 10, 30);
+
+// appointments
+const TE = [
+ { k: 'u1', q: 'gba-heft,kin-naehr', w: 'U1, Vitamin K (1)', a: 'Geburt', s: () => B, e: () => B },
+ { k: 'rsv', q: 'stiko-nirs,bmg-rsv', w: 'RSV-Antikörper (Nirsevimab)', a: () => inSeason() ? 'in der RSV-Saison geboren: so früh wie möglich' : 'im Herbst vor der ersten RSV-Saison', s: rsvS, e: rsvE },
+ { k: 'u2', q: 'gba-heft', w: 'U2, Vitamin K (2), Screenings im Heft prüfen', a: '3.–10. Lebenstag', s: () => t(3), e: () => t(10), tol: () => [t(3), t(14)] },
+ { k: 'vitd', q: 'akdae-vitd25,dgkj-saeugl,fi-dfluor', w: 'Vitamin D + Fluorid täglich starten', a: 'Ende 1. Lebenswoche', s: () => t(7), e: () => wS(2) },
+ { k: 'u3', q: 'gba-heft', w: 'U3, Hüft-Ultraschall, Vitamin K (3)', a: '4.–5. Lebenswoche', s: () => wS(4), e: () => wE(5), tol: () => [wS(3), wE(8)] },
+ { k: 'rota1', q: 'stiko,rotarix', w: 'Rotavirus-Schluckimpfung (1)', a: 'ab 6 Wochen, Beginn bis 12 Wochen', s: () => aw(6), e: () => aw(12) },
+ { k: 'i2', q: 'stiko', w: '6-fach, Pneumokokken, Meningokokken B', a: '2 Monate', s: () => am(2), e: () => am(2) },
+ { k: 'rota2', q: 'rotarix', w: 'Rotavirus (2)', a: 'mind. 4 Wochen nach Dosis 1', s: () => aw(10), e: () => aw(16) },
+ { k: 'heb', q: 'gb-nachgeburt', w: 'Hebammenbetreuung', a: 'bis 12. Lebenswoche', s: () => B, e: () => aw(12) },
+ { k: 'u4', q: 'gba-heft', w: 'U4', a: '3.–4. Lebensmonat', s: () => mS(3), e: () => mE(4), tol: () => [mS(2), addD(am(4), 15)] },
+ { k: 'i4', q: 'stiko', w: '6-fach, Pneumokokken, Meningokokken B', a: '4 Monate', s: () => am(4), e: () => am(4) },
+ { k: 'bk', q: 'ngl', w: 'Beikost-Start', a: 'Beginn 5. bis Beginn 7. Monat', s: () => am(4), e: () => am(6) },
+ { k: 'u5', q: 'gba-heft', w: 'U5', a: '6.–7. Lebensmonat', s: () => mS(6), e: () => mE(7), tol: () => [mS(5), mE(8)] },
+ { k: 'z1', q: 'gba-heft', w: 'Z1 Zahnarzt', a: '6.–9. Lebensmonat', s: () => mS(6), e: () => mE(9) },
+ { k: 'reb', q: 'tk-rueck', w: 'Rückbildungskurs abschließen', a: 'bis Ende 9. Monat', s: () => aw(6), e: () => mE(9) },
+ { k: 'u6', q: 'gba-heft', w: 'U6', a: '10.–12. Lebensmonat', s: () => mS(10), e: () => mE(12), tol: () => [mS(9), mE(14)] },
+ { k: 'z2', q: 'gba-heft', w: 'Z2 Zahnarzt', a: '10.–20. Lebensmonat', s: () => mS(10), e: () => mE(20) },
+ { k: 'i11', q: 'stiko', w: '6-fach, Pneumokokken, Masern-Mumps-Röteln, Windpocken', a: '11 Monate', s: () => am(11), e: () => am(11) },
+ { k: 'i12', q: 'stiko', w: 'Meningokokken B (3)', a: '12 Monate', s: () => am(12), e: () => am(12) },
+ { k: 'i15', q: 'stiko', w: 'Masern-Mumps-Röteln + Windpocken (2)', a: '15 Monate', s: () => am(15), e: () => am(15) },
+ { k: 'vdend', q: 'kin-naehr,akdae-vitd25', w: 'Vitamin D beenden', a: '2. erlebter Frühsommer', s: () => am(12), e: () => am(18) },
+ { k: 'u7', q: 'gba-heft', w: 'U7', a: '21.–24. Lebensmonat', s: () => mS(21), e: () => mE(24), tol: () => [mS(20), mE(27)] },
+ { k: 'z3', q: 'gba-heft', w: 'Z3 Zahnarzt', a: '21.–33. Lebensmonat', s: () => mS(21), e: () => mE(33) }
+];
+const due = x => +x.s() === +x.e() ? addD(x.e(), 30) : (x.tol ? x.tol()[1] : x.e());
+
+function renderTermine() {
+ const now = today();
+ document.getElementById('tBody').innerHTML = [...TE].sort((a, b) => a.s() - b.s()).map(x => {
+  const done = store.get('t-' + x.k) === '1';
+  const cls = done ? 'done' : (now > due(x) ? 'over' : (now >= x.s() && now <= (x.tol ? x.tol()[1] : x.e()) ? 'now' : ''));
+  const tol = x.tol ? `<br><small>Toleranz ${range(...x.tol())}</small>` : '';
+  return `<tr class="${cls}"><td class="c"><input type="checkbox" data-k="t-${x.k}" aria-label="${esc(x.w)} erledigt" ${done ? 'checked' : ''}></td><td class="w">${esc(x.w)}${R(x.q)}</td><td><small>${esc(fx(x.a))}</small></td><td class="dt">${range(x.s(), x.e())}${tol}</td></tr>`;
+ }).join('');
+}
+
+// phases
+const PH = [
+ { id: 'p1', l: 'Tag 1–10', a: 0, b: .33, k: [
+   'U2 (3.–10. Tag) mit Vitamin K; im Gelben Heft prüfen, ob alle Screenings eingetragen sind.[[gba-heft,kin-naehr]]',
+   () => 'RSV-Antikörper: ' + (inSeason() ? 'so früh wie möglich, ideal bei Entlassung oder U2.' : 'im Herbst vor der ersten RSV-Saison.') + '[[stiko-nirs,bmg-rsv]]',
+   'Vitamin D + Fluorid ab Ende der 1. Woche, nur in Wasser aufgelöst.[[akdae-vitd25,fi-dfluor,bfarm-bull]]',
+   'Stillen nach Bedarf, 8–12 Mal in 24 Stunden.[[ngl]]',
+   'Nabel trocken halten; er fällt meist nach etwa 10 Tagen ab.[[aok-nabel]]',
+   'Hände waschen. Mit Lippenherpes das Baby nicht küssen.[[herpes]]'],
+   m: 'Wochenbett schonen, Jod 100 µg täglich, Keuchhusten-Impfung, falls nicht in der Schwangerschaft geimpft.[[kin-jod,stiko]]',
+   w: 'Fieber ab 38,0 °C (im Po): sofort zum Arzt, vorher kein Fiebermittel.[[kin-fieber,nice-fieber]]' },
+ { id: 'p2', l: 'Woche 2–6', a: .33, b: 1.4, k: [
+   'Geburtsgewicht meist nach 10–14 Tagen wieder erreicht.[[ngl,abm]]',
+   'Schreien nimmt zu, Gipfel um die 6. Woche; bis etwa 2,5 Stunden am Tag sind normal.[[nzfh-schuettel]]',
+   'U3 (4.–5. Woche) mit Hüft-Ultraschall und Vitamin K.[[gba-heft]]',
+   'Bauchlage im Wachzustand üben.[[who-u5]]',
+   'Gelbsucht über 2 Wochen oder heller Stuhl: zum Arzt.[[awmf-bili,gba-heft]]'],
+   m: 'Hebamme weiter nutzen, Rückbildungskurs buchen.[[gb-nachgeburt,tk-rueck]]',
+   w: 'Nie schütteln. Wenn es zu viel wird: Baby sicher ablegen, Raum verlassen, Hilfe holen.[[nzfh-schuettel]]' },
+ { id: 'p3', l: 'Monat 2–4', a: 1.4, b: 4, k: [
+   'Rotavirus ab 6 Wochen, 2. Dosis frühestens 4 Wochen später.[[stiko,rotarix]]',
+   'Impfung mit 2 Monaten: 6-fach, Pneumokokken, Meningokokken B.[[stiko]]',
+   'U4 (3.–4. Monat).[[gba-heft]]',
+   'Lächelt, gurrt, hebt in Bauchlage den Kopf.[[msd-ms]]'],
+   m: 'Rückbildung ab 6–8 Wochen, Beckenboden täglich.[[tk-rueck,gv-sport]]',
+   w: 'Nach Rotavirus-Impfung: starke Bauchschmerzen, Erbrechen oder Blut im Stuhl, sofort zum Arzt.[[rotarix]]' },
+ { id: 'p4', l: 'Monat 4–6', a: 4, b: 6, k: [
+   'Impfung mit 4 Monaten.[[stiko]]',
+   'Brei-Start zwischen Beginn 5. und Beginn 7. Monat.[[ngl]]',
+   'Durcherhitztes Ei einführen und regelmäßig geben.[[s3-allergie]]',
+   'U5 (6.–7. Monat).[[gba-heft]]'],
+   m: 'Krafttraining aufbauen; Laufen erst mit stabilem Beckenboden.[[gv-sport]]',
+   w: 'Das Baby dreht sich: am Wickeltisch immer eine Hand am Kind.[[ks-wickel]]' },
+ { id: 'p5', l: 'Monat 6–9', a: 6, b: 9, k: [
+   'Wohnung sichern: Steckdosen, Treppen, Putzmittel, Kleinteile, Knopfbatterien.[[dgspj,bfr-knopf]]',
+   'Erster Zahn: putzen, Fluorid-Variante wählen.[[fluor]]',
+   'Wasser aus dem Becher.[[ngl]]',
+   'Z1 beim Zahnarzt (6.–9. Monat).[[gba-heft]]'],
+   m: 'Länger als 2 Wochen gedrückte Stimmung: Hilfe holen.[[gb-wbd]]',
+   w: 'Kleinteile unter 3,17 cm außer Reichweite.[[test-klein]]' },
+ { id: 'p6', l: 'Monat 9–12', a: 9, b: 12, k: [
+   'U6 (10.–12. Monat).[[gba-heft]]',
+   'Impfung mit 11 Monaten, Meningokokken B mit 12 Monaten.[[stiko]]',
+   'Familienessen ohne Salz- und Zuckerzusatz.[[ngl]]',
+   'Kita: Rechtsanspruch ab dem 1. Geburtstag, früh anmelden.[[o-kra]]'],
+   m: 'Ziel: 120 Minuten Bewegung pro Woche.[[csep]]',
+   w: 'Badewanne: nie allein lassen.[[aok-unfall]]' },
+ { id: 'p7', l: '1–2 Jahre', a: 12, b: 24, k: [
+   'Masern-Mumps-Röteln + Windpocken (2) mit 15 Monaten.[[stiko]]',
+   'Vitamin D bis zum 2. erlebten Frühsommer.[[kin-naehr]]',
+   'Zähne 2 Mal täglich, reiskorngroß Zahnpasta mit 1000 ppm.[[fluor]]',
+   'U7 (21.–24. Monat), Zahnarzt Z2 und Z3.[[gba-heft]]',
+   'Keine Bildschirme bis 3 Jahre.[[dgkj-bild]]'],
+   w: 'Treppen, Fenster, Herd und heiße Getränke sichern.[[dgspj]]' }
+];
+let curP = null;
+const phNow = () => { const m = ageM(); const p = PH.find(p => m < p.b) || PH[PH.length - 1]; return m < 0 ? PH[0] : p; };
+function showPhase(id) {
+ curP = id; const p = PH.find(x => x.id === id), now = phNow().id;
+ document.querySelectorAll('#phBtns button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.p === id); b.classList.toggle('now', b.dataset.p === now); });
+ document.getElementById('pTitle').textContent = p.l + ': ' + fmt(amf(p.a)) + ' – ' + fmt(addD(amf(p.b), -1));
+ document.getElementById('pList').innerHTML = p.k.map(k => `<li>${rx(fx(k))}</li>`).join('');
+ const s = amf(p.a), e = amf(p.b);
+ const dates = TE.filter(x => x.s() >= s && x.s() < e).map(x => `${esc(x.w)} (${range(x.s(), x.e())})`);
+ document.getElementById('pMeta').innerHTML = (dates.length ? `<p><b>Termine:</b> ${dates.join(' · ')}</p>` : '') + (p.m ? `<p><b>Mutter:</b> ${rx(p.m)}</p>` : '') + `<p><b>Achtung:</b> ${rx(p.w)}</p>`;
+}
+document.getElementById('phBtns').innerHTML = PH.map(p => `<button type="button" data-p="${p.id}" aria-pressed="false">${p.l}</button>`).join('');
+document.getElementById('phBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPhase(b.dataset.p); });
+
+// mistakes
+const FE = [
+ 'Baby schütteln. Wenn es zu viel wird: Baby sicher ablegen, Raum verlassen, Hilfe holen. Elterntelefon 0800 111 0 550.[[nzfh-schuettel,fp-fh]]',
+ 'Bauch- oder Seitenlage, Sofa-Schlaf, Kissen, Decke, Nestchen, Überwärmung.[[awmf-sids,aap-schlaf]]',
+ 'Rauchen in Babys Umgebung.[[awmf-sids]]',
+ 'Fieber unter 3 Monaten unterschätzen.[[kin-fieber]]',
+ 'Küssen mit Lippenherpes, kranker Besuch.[[herpes]]',
+ 'Vitamin D als Erwachsenenpräparat, unaufgelöst oder in Milch.[[bfr-vitd,akdae-dsm]]',
+ 'Wickeltisch ohne Hand am Kind, Badewanne ohne Aufsicht.[[ks-wickel,dgspj]]',
+ 'Babyschale vorwärts, Beifahrer-Airbag an, dicke Jacke unter dem Gurt. Rückwärts mindestens bis 15 Monate.[[test-kisi,adac-jacke]]',
+ 'Ätherische Öle wie Kampfer oder Menthol beim Säugling.[[bfr-oele]]',
+ 'Bernsteinketten, Kordeln, erreichbare Knopfbatterien.[[oeko-bernstein,bfr-knopf]]',
+ 'Kinderwagen mit Tuch abdecken (Hitzestau).[[au-kiwa]]',
+ 'Lauflernhilfe („Gehfrei“).[[dgspj]]',
+ 'Heiße Getränke mit Baby auf dem Arm.[[dgspj]]',
+ 'Bildschirme unter 3 Jahren.[[dgkj-bild]]',
+ 'Impfungen und Vorsorgen verschieben.[[stiko,skg-impf]]'
+];
+document.getElementById('fList').innerHTML = FE.map(f => `<li>${rx(f)}</li>`).join('');
+
+// milestones
+const MS = [['Soziales Lächeln', '1,5–2,5', null], ['Kopf in Bauchlage heben', '2–4', null], ['Gezielt greifen', '3,5–6', null], ['Drehen', '4–7', null], ['Freies Sitzen', '6–9', 9], ['Silbenketten („ba-ba“)', '6–10', null], ['Krabbeln', '7–11', null], ['Hochziehen und Stehen', '8–12', null], ['Erste Wörter', '10–15', null], ['Freies Laufen', '10–18', 18]];
+function renderMS() { document.getElementById('msBody').innerHTML = MS.map(m => `<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2] ? m[2] + ' Monate (' + fmt(am(m[2])) + ')' : ''}</td></tr>`).join(''); }
+
+// Gelbes Heft
+const SC = [['#4b6b2a', '#fff'], ['#7c7a28', '#fff'], ['#b38b22', '#fff'], ['#e0b52e', '#3a2a10'], ['#eee2a6', '#3a2a10'], ['#e7decb', '#3a2a10'], ['#f7f5f0', '#3a2a10']];
+document.getElementById('stool').innerHTML = SC.map((c, i) => `<div class="${i > 3 ? 'bad' : ''}" style="background:${c[0]};color:${c[1]}">${i + 1}</div>`).join('');
+const UH = [
+ ['U1', () => fmt(B), 'Apgar, Nabelschnur-pH, Vitamin K, Stillberatung.'],
+ ['U2', () => range(t(3), t(10)), 'Vitamin K, Vitamin D, Fluorid, Stillen, plötzlicher Kindstod, Gelbsucht, Stuhlfarbe. Fehlende Screenings nachholen.'],
+ ['U3', () => range(wS(4), wE(5)), 'Hüft-Ultraschall, Gelbsucht, Stuhlfarbe, Schreien, Unfallverhütung.'],
+ ['U4', () => range(mS(3), mE(4)), 'Impfungen, Ernährung, Sprache, Vitamin D, Fluorid.'],
+ ['U5', () => range(mS(6), mE(7)), 'Sehen, Entwicklung, Ernährung, Schlaf, Mundhygiene, Zahnarzt.'],
+ ['U6', () => range(mS(10), mE(12)), 'Entwicklung, Sehen, Impfungen, Sprache, Vitamin D, Fluorid.'],
+ ['U7', () => range(mS(21), mE(24)), 'Sehen, Sprache, Verhalten, Ernährung, Zahnpflege, Impfungen.']
+];
+function renderUH() { document.getElementById('uBody').innerHTML = UH.map(u => `<tr><td>${u[0]}</td><td>${u[1]()}</td><td>${u[2]}</td></tr>`).join(''); }
+
+// monthly list: g = besorgen, s = spielen, b = lesen, x = weglassen
+const CL = [
+ { id: 0, n: 1, g: ['Digitalthermometer für die Messung im Po[[kin-fieber]]', 'Vitamin-D-/Fluorid-Tabletten per Rezept, nur Säuglingspräparat[[au-vitd,bfr-vitd]]', 'Schlafsack passend zur Jahreszeit[[lgl-schlaf]]', 'Rauchmelder in Schlafräumen[[e]]', 'Erste-Hilfe-Kurs am Kind[[tue-ersthilfe]]'], s: ['Euer Gesicht in 20–30 cm Abstand[[e]]'], b: ['Singen, sprechen, erzählen[[harvard-sr]]'], x: ['Sensor-Babyphone und „Smart Socks“: verhindern keinen plötzlichen Kindstod[[aap-schlaf]]', 'Bernsteinkette, Nestchen, Keilkissen[[oeko-bernstein,awmf-sids]]'] },
+ { id: 1, n: 1, g: ['Fiebermittel nur nach Rücksprache, Dosis nach Gewicht[[stiko]]', 'Tragehilfe mit M-Haltung (optional, gebraucht gut)[[e]]'], s: ['Bauchlage auf einer Decke am Boden[[who-u5]]'], b: ['Lieder, Fingerspiele[[e]]'], x: ['Babywippe als Dauerplatz[[who-u5]]'] },
+ { id: 2, n: 1, g: [], s: ['Greifling oder Rassel aus Holz, Stoff oder Hartplastik[[e]]'], b: ['Stoff- oder Fühlbuch[[e]]'], x: ['Elektronisches Spielzeug mit Dauer-Sound[[e]]'] },
+ { id: 3, n: 1, g: ['Wickeltisch: ab jetzt immer eine Hand am Kind[[ks-wickel]]'], s: ['Bruchsicherer Spiegel für die Bauchlage[[e]]'], b: ['Pappbilderbuch mit großen Einzelbildern[[e]]'], x: [] },
+ { id: 4, n: 1, g: ['Hochstuhl (gebraucht gut), Breilöffel, Lätzchen[[e]]', 'Beißring, gekühlt, nicht gefroren[[e]]'], s: ['Greifbälle, Knisterbuch[[e]]'], b: ['Fühl- und Klappenbücher[[e]]'], x: ['Quetschies, Babykekse, Reiswaffeln[[vz-arsen]]'] },
+ { id: 5, n: 1, g: ['Offener Becher[[ngl]]', 'Nur selbst gekochter Brei: Jod fürs Baby besprechen[[kin-jod]]'], s: ['Stoffbälle[[e]]'], b: ['Pappbücher mit Tieren und Alltagsdingen[[e]]'], x: ['Schnabelbecher zum Dauernuckeln[[e]]'] },
+ { id: 6, n: 1, g: ['Erste Zahnbürste, Fluorid-Variante festlegen[[fluor]]'], s: ['Becher zum Schütten im Bad[[e]]'], b: ['Klappenbücher[[e]]'], x: ['Badesitz als Sicherung[[e]]'] },
+ { id: 7, n: 1, g: ['Steckdosen, Schränke, Treppen sichern; Möbel kippsicher; Putzmittel und Medikamente verschlossen[[dgspj]]'], s: ['Stapelbecher, Töpfe, Kochlöffel[[e]]'], b: ['Erste-Wörter-Buch[[e]]'], x: [] },
+ { id: 8, n: 1, g: ['Sonnenschutz: Schatten, Kleidung, Hut[[lgl-sonne]]'], s: ['Bälle, ein Topf als Trommel[[e]]'], b: ['Lieder- und Reimbuch[[e]]'], x: [] },
+ { id: 9, n: 1, g: ['Herd sichern, Rutschmatte für die Badewanne[[dgspj]]'], s: ['Platz am Boden, Kissen zum Klettern[[e]]'], b: ['Klappenbücher[[e]]'], x: ['Laufgitter als Dauerplatz[[e]]'] },
+ { id: 10, n: 1, g: [], s: ['Schiebewagen, stabil und kippsicher; Formensortierer[[e]]'], b: ['Bücher mit Tiergeräuschen[[e]]'], x: ['Lauflernhilfe („Gehfrei“)[[dgspj]]'] },
+ { id: 11, n: 1, g: ['Kita: Masern-Impfnachweis vorbereiten[[masern]]', 'Folgesitz (rückwärts) planen[[test-kisi]]'], s: ['Steckpuzzle mit großen Knöpfen[[e]]'], b: ['Alltagsgeschichten: Anziehen, Essen, Schlafen[[e]]'], x: [] },
+ { id: 12, n: 1, g: ['Folgesitz, sobald die Schale zu klein ist, rückwärts[[test-kisi]]', 'Zahnpasta 1000 ppm, reiskorngroß[[fluor]]', 'Kuhmilch als Getränk ist jetzt möglich[[ngl]]'], s: ['Holzklötze, Nachziehtier[[e]]'], b: ['Bilderbücher mit wiederkehrenden Reimen[[e]]'], x: ['Schuhe vor dem freien Laufen[[e]]'] },
+ { id: 13, n: 2, g: ['Erste Schuhe, wenn es draußen läuft: innen etwa 12 mm länger als der Fuß[[au-schuhe,oeko-schuhe]]'], s: ['Große Bausteine, Sand- und Wasserspielzeug[[e]]'], b: ['Tierbücher mit Fühlelementen[[e]]'], x: ['Teure „Lauflernschuhe“[[e]]'] },
+ { id: 15, n: 2, g: ['Schuhgröße alle 2–3 Monate prüfen[[e]]'], s: ['Rutscher (gebraucht), Wachsmalblöcke unter Aufsicht[[e]]'], b: ['Reimbücher[[e]]'], x: [] },
+ { id: 17, n: 2, g: [], s: ['Puppe zum Versorgen, Steckpuzzle mit 2–4 Teilen[[e]]'], b: ['Erste Wimmelbücher[[e]]'], x: [] },
+ { id: 19, n: 2, g: ['Planschbecken nie unbeaufsichtigt, danach leeren[[aok-unfall]]'], s: ['Musik, Tanzen, Rollenspiel mit Küchensachen[[e]]'], b: ['Alltagsgeschichten[[e]]'], x: [] },
+ { id: 21, n: 2, g: [], s: ['Knete, Malsachen, Puzzles mit 4–6 Teilen[[e]]'], b: ['Sachbilderbücher[[e]]'], x: [] },
+ { id: 23, n: 2, g: ['Fahrradhelm, neu und passend[[e]]', 'Kindersitz weiter rückwärts[[test-kisi]]'], s: ['Laufrad passend zur Innenbeinlänge (gebraucht gut)[[e]]'], b: ['Längere Geschichten[[e]]'], x: [] }
+];
+const CAT = [['g', 'Besorgen'], ['s', 'Spielen'], ['b', 'Lesen'], ['x', 'Weglassen']];
+let curM = null;
+const mLabel = c => c.n > 1 ? 'Monat ' + c.id + '–' + (c.id + 1) : 'Monat ' + c.id;
+const mNow = () => { const m = Math.floor(ageM()); if (m < 0) return 0; return [...CL].reverse().find(c => c.id <= m).id; };
+function showMonth(id) {
+ curM = id; const c = CL.find(x => x.id === id), now = mNow();
+ document.querySelectorAll('#mBtns button').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.m === id); b.classList.toggle('now', +b.dataset.m === now); });
+ const head = `<h3>${mLabel(c)}: ab ${fmt(am(c.id))}</h3>`;
+ document.getElementById('mBody').innerHTML = head + CAT.filter(([k]) => c[k].length).map(([k, l]) => k === 'x' ? `<p><b>${l}</b></p><ul>${c[k].map(txt => `<li>${rx(txt)}</li>`).join('')}</ul>` : `<p><b>${l}</b></p><ul class="ck">${c[k].map((txt, i) => { const key = 'c-' + c.id + '-' + k + '-' + i, d = store.get(key) === '1'; return `<li class="${d ? 'done' : ''}"><input type="checkbox" id="${key}" data-k="${key}" ${d ? 'checked' : ''}><label for="${key}">${rx(txt)}</label></li>`; }).join('')}</ul>`).join('');
+}
+document.getElementById('mBtns').innerHTML = CL.map(c => `<button type="button" data-m="${c.id}" aria-pressed="false">${c.n > 1 ? c.id + '–' + (c.id + 1) : c.id}</button>`).join('');
+document.getElementById('mBtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showMonth(+b.dataset.m); });
+
+// applications and deadlines
+const OG = [
+ { id: 'g0', h: 'Sofort', r: () => range(B, addD(B, 13)) },
+ { id: 'g1', h: 'Bis Ende des 3. Lebensmonats', r: () => 'bis ' + fmt(mE(3)) },
+ { id: 'g2', h: 'Im 1. Lebensjahr', r: () => 'bis ' + fmt(mE(12)) },
+ { id: 'g3', h: '2. und 3. Lebensjahr', r: () => range(am(12), mE(36)) },
+ { id: 'g4', h: 'Jedes Jahr', r: () => 'ab Steuerjahr ' + B.getFullYear() }
+];
+const ORG = [
+ { id: 'gu', g: 'g0', t: 'Geburtsurkunden holen', x: 'Drei Exemplare sind gebührenfrei, für Elterngeld, Kindergeld und Mutterschaftsgeld.[[o-gu,o-gub]]' },
+ { id: 'kk', g: 'g0', t: 'Kind bei der Krankenkasse versichern', x: 'Familienversicherung mit Geburtsurkunde; der Schutz gilt ab Geburt.[[o-fpc]]' },
+ { id: 'msg', g: 'g0', t: 'Mutterschaftsgeld: Geburtsurkunde an die Krankenkasse', x: 'Gesetzlich versichert: für die zweite Zahlung nötig.[[o-kkh]]' },
+ { id: 'ez', g: 'g0', t: 'Elternzeit anmelden', dd: () => addD(B, 7), x: () => 'Mutter, direkt nach dem Mutterschutz (Ende ca. ' + fmt(addD(B, 56)) + '): spätestens 7 Wochen vor dessen Ende, also bis ' + fmt(addD(B, 7)) + '. Sonst 7 Wochen vor Beginn, in Textform.[[o-ez,o-ez2]]' },
+ { id: 'pv', g: 'g0', t: 'Arbeitgeber: Kind für die Pflegeversicherung nachweisen', dd: () => mE(3), x: () => 'Der Zuschlag für Kinderlose entfällt für beide Eltern; ab dem Geburtsmonat, wenn der Nachweis bis ' + fmt(mE(3)) + ' vorliegt.[[o-pv,o-pv2]]' },
+ { id: 'eg', g: 'g1', t: 'Elterngeld beantragen', dd: () => mE(3), x: () => 'Rückwirkend nur für 3 Monate, also spätestens bis ' + fmt(mE(3)) + '.[[o-egs,o-eg]] Kein Anspruch, wenn das gemeinsame zu versteuernde Einkommen im Jahr vor der Geburt über 175.000 € lag.[[o-egg]]' },
+ { id: 'kg', g: 'g1', t: 'Kindergeld', x: 'Die Steuer-ID kommt per Post, danach meldet sich die Familienkasse. 2026: 259 € im Monat.[[o-bmf-kg,o-kg]]' },
+ { id: 'kez', g: 'g1', t: 'Rente: Kindererziehungszeiten', dd: () => am(2), x: () => 'Nur auf Antrag (V0800). Soll der Vater die Zeiten bekommen: Erklärung V0820, höchstens 2 Monate rückwirkend, also bis ' + fmt(am(2)) + '.[[o-kez,o-v800,o-v820]]' },
+ { id: 'fh', g: 'g1', t: 'Frühe Hilfen nutzen', x: 'Kostenlos: Familienhebammen, Elterntreffs, Elterntelefon 0800 111 0 550.[[fp-fh]]' },
+ { id: 'kita', g: 'g2', t: 'Kita oder Tagespflege anmelden', dd: () => am(6), x: () => 'Rechtsanspruch ab dem 1. Geburtstag (' + fmt(am(12)) + ').[[o-kra]] In NRW den Bedarf 6 Monate vorher melden, also bis ' + fmt(am(6)) + '; andere Länder haben eigene Fristen.[[o-kibiz]]' },
+ { id: 'agz', g: 'g2', t: 'Arbeitgeber nach Kita-Zuschuss fragen', x: 'Steuerfrei, wenn er zusätzlich zum Lohn gezahlt wird.[[o-3nr33]]' },
+ { id: 'kkt', g: 'g2', t: 'Kinderkrankentage', x: '2026: 15 Tage pro Kind und Elternteil, Kinderkrankengeld etwa 90 % des Nettos.[[o-kkg,o-kkg2,o-kkg3]]' },
+ { id: 'phv', g: 'g2', t: 'Haftpflicht: deliktunfähige Kinder mitversichert?', x: 'Kinder unter 7 haften nicht; viele Policen zahlen dann nicht.[[o-phv,o-phv2]]' },
+ { id: 'rlv', g: 'g2', t: 'Risikoleben und Berufsunfähigkeit prüfen', x: 'Für Familien besonders wichtig, vor allem mit Kredit.[[o-vz,o-ft]]' },
+ { id: 'sorg', g: 'g2', t: 'Vormund per Testament benennen', x: 'Eltern können für den Notfall einen Vormund benennen.[[o-1782,o-sv]]' },
+ { id: 'vv', g: 'g2', t: 'Vorsorgevollmacht', x: 'Das Notvertretungsrecht unter Ehegatten gilt nur für Gesundheit und höchstens 6 Monate.[[o-nv,o-1358]]' },
+ { id: 'nk', g: 'g2', t: 'Keine Ausbildungsversicherung', x: 'Unflexibel und teuer; Finanztest nennt ETF oder Festgeld.[[o-aus,o-spar]]' },
+ { id: 'pass', g: 'g2', t: 'Ausweis nur bei Reisen', x: 'Kinderreisepass gibt es seit 2024 nicht mehr; Personalausweis reicht in der EU.[[o-aa,o-pass]]' },
+ { id: 'mas', g: 'g3', t: 'Masernnachweis für die Kita', x: 'Ab 1 Jahr eine, ab 2 Jahren zwei Impfungen.[[masern]]' },
+ { id: 'ez38', g: 'g3', t: 'Elternzeit zwischen 3. und 8. Geburtstag', x: 'Bis zu 24 Monate, 13 Wochen vorher anmelden.[[o-ez]]' },
+ { id: 'est', g: 'g4', t: 'Steuererklärung ist Pflicht', dd: () => new Date(B.getFullYear() + 1, 6, 31), x: () => 'Elterngeld und Mutterschaftsgeld erhöhen den Steuersatz (Progressionsvorbehalt). Für ' + B.getFullYear() + ' bis 31.07.' + (B.getFullYear() + 1) + ' ohne Berater.[[o-prog,o-prog2]]' },
+ { id: 'ak', g: 'g4', t: 'Kinderfreibetrag', x: 'Das Finanzamt prüft automatisch, ob Freibetrag oder Kindergeld günstiger ist.[[o-gp]]' },
+ { id: 'kbk', g: 'g4', t: 'Kinderbetreuungskosten absetzen', x: '80 %, höchstens 4.800 € je Kind und Jahr; nur mit Rechnung und Überweisung.[[o-kbk,o-kbk2]]' },
+ { id: 'ri', g: 'g4', t: 'Riester-Kinderzulage', x: '300 € pro Jahr, nur mit Vertrag; Kind beim Anbieter melden.[[o-ri,o-ri2]]' }
+];
+function renderOrga() {
+ const now = today();
+ document.getElementById('oBody').innerHTML = OG.map(g => `<h3>${g.h} <small class="dl">${g.r()}</small></h3><ul class="ck">${ORG.filter(o => o.g === g.id).map(o => {
+  const key = 'o-' + o.id, d = store.get(key) === '1';
+  const dd = o.dd ? o.dd() : null, urg = dd && !d && (dd - now) / 864e5 <= 21;
+  return `<li class="${d ? 'done' : ''}"><input type="checkbox" id="${key}" data-k="${key}" ${d ? 'checked' : ''}><label for="${key}"><b>${o.t}</b>${dd ? ` <span class="dl${urg ? ' urg' : ''}">bis ${fmt(dd)}</span>` : ''}<br>${rx(fx(o.x))}</label></li>`;
+ }).join('')}</ul>`).join('');
+}
+
+// USA and research
+const US = [
+ ['Vitamin K', '3 × 2 mg Tropfen[[kin-naehr]]', 'Einmal 0,5–1 mg Spritze nach der Geburt[[cdc-vitk]]'],
+ ['Vitamin D', '400–500 I.E. bis zum 2. Frühsommer[[kin-naehr]]', '400 I.E. für gestillte Babys[[cdc-vitd]]'],
+ ['Fluorid', 'Tablette bis zum 1. Zahn oder Zahnpasta[[fluor]]', 'FDA 2025: Tabletten erst ab 3 Jahren bei hohem Kariesrisiko[[fda-fluor]]'],
+ ['Hepatitis B', 'Ab 2 Monaten in der 6-fach-Impfung[[stiko]]', 'Geburtsdosis; Abschaffung 2026 gerichtlich gestoppt[[cdc-hepb,ccf-court]]'],
+ ['RSV', 'Nirsevimab für alle Säuglinge[[stiko-nirs]]', 'Nirsevimab oder Impfung in der Schwangerschaft[[ccf-court]]'],
+ ['Beikost', 'Beginn 5. bis Beginn 7. Monat[[ngl]]', 'Um 6 Monate, Erdnuss früh[[leap]]'],
+ ['Bildschirm', 'Keine unter 3 Jahren[[dgkj-bild]]', 'Keine unter 18 Monaten außer Videotelefonie[[aap-screen]]'],
+ ['Schlafplatz', 'Eigenes Bett im Elternschlafzimmer[[awmf-sids]]', 'Gleiches Zimmer mindestens 6 Monate[[aap-schlaf]]']
+];
+document.getElementById('usBody').innerHTML = US.map(r => `<tr><td>${r[0]}</td><td>${rx(r[1])}</td><td>${rx(r[2])}</td></tr>`).join('');
+const RS = [
+ ['Mikrobiom', 'Muttermilch-Zucker (HMOs) füttern Bifidobakterien. Ob Probiotika gesunden Babys helfen, ist offen.[[hmo]]'],
+ ['Allergien', 'Frühe, regelmäßige Erdnuss senkte Erdnussallergie im Jugendalter um 71 % (LEAP-Trio). Offen: Dosis und Häufigkeit für Ei und Milch.[[leap,s3-allergie]]'],
+ ['Jod', 'Welche Supplementdosis bei mildem Jodmangel optimal ist.[[dge-jod,jod-rki]]'],
+ ['Gehirn', 'Die US-Studie HBCD misst Babys mit MRT und EEG: Wie prägen Umwelt, Schlaf und Stress das Gehirn?[[hbcd]]'],
+ ['Genom-Screening', 'GUARDIAN prüfte bei 4.000 Babys 255 Erkrankungen. Offen: Ethik, Überdiagnosen, Kosten.[[guardian]]'],
+ ['RSV', 'Nirsevimab senkte die Klinikaufnahmen in Deutschland um etwa 55 %. Offen: weniger Asthma später?[[rsv-de,nirs-meta]]'],
+ ['Plötzlicher Kindstod', 'Gesucht werden Biomarker; bis dahin schützt die Schlafumgebung.[[awmf-sids]]'],
+ ['Umweltstoffe', 'Plastikfläschchen geben beim Zubereiten Mikropartikel ab; Folgen unklar.[[mikroplastik]]'],
+ ['Fluorid', 'Ob hohe Fluoridmengen den IQ senken, wird in den USA diskutiert; deutsche Fachgesellschaften bleiben bei ihrer Empfehlung.[[fda-fluor,fluor]]'],
+ ['Psyche', 'Zuranolon ist seit 2025 in der EU gegen Wochenbettdepression zugelassen.[[ema-zur]]']
+];
+document.getElementById('rList').innerHTML = RS.map(r => `<details><summary>${r[0]}</summary><p>${rx(r[1])}</p></details>`).join('');
+
+// next 3 weeks
+function renderNext() {
+ const now = today(), lim = addD(now, 21), out = [];
+ TE.forEach(x => { if (store.get('t-' + x.k) === '1') return; const s = x.s(), e = x.tol ? x.tol()[1] : x.e(); if ((s >= now && s <= lim) || (s < now && e >= now && e <= lim)) out.push([s < now ? now : s, `${esc(x.w)}: ${range(x.s(), x.e())}`]); });
+ ORG.forEach(o => { if (!o.dd || store.get('o-' + o.id) === '1') return; const d = o.dd(); if (d >= now && d <= lim) out.push([d, `${esc(o.t)}: bis ${fmt(d)}`]); });
+ out.sort((a, b) => a[0] - b[0]);
+ document.getElementById('next').innerHTML = out.length ? out.slice(0, 8).map(o => `<li>${o[1]}</li>`).join('') : '<li>Nichts Dringendes.</li>';
+}
+
+function renderAge() {
+ const d = Math.round((today() - B) / 864e5);
+ let txt;
+ if (d < 0) txt = 'Geburt in ' + (-d) + ' Tagen';
+ else if (d < 14) txt = d + (d === 1 ? ' Tag' : ' Tage') + ' alt';
+ else if (d < 70) txt = Math.floor(d / 7) + ' Wochen alt';
+ else { let m = (today().getFullYear() - B.getFullYear()) * 12 + today().getMonth() - B.getMonth(); if (today().getDate() < B.getDate()) m--; txt = m < 24 ? m + ' Monate alt' : Math.floor(m / 12) + ' Jahre ' + (m % 12) + ' Monate alt'; }
+ document.getElementById('age').textContent = txt;
+}
+
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (!k) return; store.set(k, e.target.checked ? '1' : '0'); const li = e.target.closest('li,tr'); if (li) li.classList.toggle('done', e.target.checked); renderNext(); if (k.startsWith('t-')) renderTermine(); });
+
+const gebIn = document.getElementById('geb');
+const saved = store.get('geb');
+gebIn.value = saved && /^\d{4}-\d{2}-\d{2}$/.test(saved) ? saved : iso(today());
+function all() {
+ if (!/^\d{4}-\d{2}-\d{2}$/.test(gebIn.value)) return;
+ B = parse(gebIn.value);
+ renderAge(); renderTermine(); renderMS(); renderUH(); renderOrga(); renderNext();
+ showPhase(phNow().id); showMonth(mNow());
+}
+gebIn.addEventListener('change', () => { store.set('geb', gebIn.value); all(); });
+all();
+}
+</script>
+</body>
+</html>

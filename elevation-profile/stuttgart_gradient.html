@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  @import url('../fonts/iosevka.css');
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; height: 100vh; overflow: hidden; }
+  body { font-family: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; background: #0f172a; color: #e2e8f0; height: 100vh; overflow: hidden; }
   body.profile-open #map { height: 65vh; }
   #map { width: 100%; height: 100vh; z-index: 1; transition: height 0.3s ease; }
 
@@ -649,7 +649,7 @@
   function makeIcon(label, color) {
     return L.divIcon({
       className: '',
-      html: `<div style="background:${color};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Inter,sans-serif;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);">${label}</div>`,
+      html: `<div style="background:${color};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:Iosevka,monospace;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);">${label}</div>`,
       iconSize: [28, 28],
       iconAnchor: [14, 14]
     });
@@ -902,14 +902,14 @@
     for (let e = Math.ceil(minE / elevStep) * elevStep; e <= maxE; e += elevStep) {
       const y = yPos(e);
       ctx.beginPath(); ctx.moveTo(PAD_LEFT, y); ctx.lineTo(W - PAD_RIGHT, y); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = '11px Inter';
+      ctx.fillStyle = '#64748b'; ctx.font = '11px Iosevka, monospace';
       ctx.textAlign = 'right'; ctx.fillText(Math.round(e) + 'm', PAD_LEFT - 8, y + 4);
     }
     // Distance labels
     const distStep = niceStep(totalDist / 1000, 5);
     for (let d = 0; d <= totalDist / 1000; d += distStep) {
       const x = xPos(d * 1000);
-      ctx.fillStyle = '#64748b'; ctx.font = '11px Inter';
+      ctx.fillStyle = '#64748b'; ctx.font = '11px Iosevka, monospace';
       ctx.textAlign = 'center'; ctx.fillText(d.toFixed(1) + 'km', x, H - 8);
     }
 
